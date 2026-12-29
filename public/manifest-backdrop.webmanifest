@@ -1,0 +1,31 @@
+{
+  "id": "/backdrop",
+  "name": "Back Drop — Mallis South Kitchen",
+  "short_name": "Back Drop",
+  "description": "Order-taking, live kitchen queue, menu editor, and manual Porter/Rapido dispatch for Mallis South Kitchen.",
+  "start_url": "/backdrop",
+  "scope": "/backdrop",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#E23744",
+  "icons": [
+    {
+      "src": "/backdrop-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/backdrop-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/backdrop-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

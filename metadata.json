@@ -1,0 +1,8 @@
+{
+  "name": "Mallis South Kitchen",
+  "description": "Online ordering, South Indian menu showcase, Zomato-style Food Partner console with manual Porter & Rapido dispatch, and AI Operations Manager for Mallis South Kitchen.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

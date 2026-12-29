@@ -1,0 +1,310 @@
+{
+  "entities": {
+    "MenuItem": {
+      "title": "MenuItem",
+      "description": "A dish or beverage served by Mallis South Kitchen.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Dosas & Tiffins",
+            "Rice & Biryanis",
+            "Curries & Parotta",
+            "Filter Coffee & Sweets"
+          ]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "price": {
+          "type": "number"
+        },
+        "isVeg": {
+          "type": "boolean"
+        },
+        "isAvailable": {
+          "type": "boolean"
+        },
+        "isBestseller": {
+          "type": "boolean"
+        },
+        "spiceLevel": {
+          "type": "string",
+          "enum": ["Mild", "Medium", "Spicy"]
+        },
+        "prepMinutes": {
+          "type": "number"
+        },
+        "imageKey": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "name",
+        "category",
+        "description",
+        "price",
+        "isVeg",
+        "isAvailable",
+        "isBestseller",
+        "spiceLevel",
+        "prepMinutes",
+        "imageKey",
+        "updatedAt"
+      ]
+    },
+    "RestaurantSettings": {
+      "title": "RestaurantSettings",
+      "description": "Kitchen open/close state and prep defaults for Mallis South Kitchen.",
+      "type": "object",
+      "properties": {
+        "isOpen": {
+          "type": "boolean"
+        },
+        "defaultPrepMinutes": {
+          "type": "number"
+        },
+        "manualDispatchOnly": {
+          "type": "boolean"
+        },
+        "announcement": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "isOpen",
+        "defaultPrepMinutes",
+        "manualDispatchOnly",
+        "announcement",
+        "updatedAt"
+      ]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer food order with manual Porter or Rapido dispatch tracking.",
+      "type": "object",
+      "properties": {
+        "orderNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "customerUid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerEmail": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "customerPhone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 20
+        },
+        "deliveryAddress": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 300
+        },
+        "deliveryNotes": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "items": {
+          "type": "array"
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "packagingFee": {
+          "type": "number"
+        },
+        "totalAmount": {
+          "type": "number"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["UPI on Delivery", "Cash on Delivery", "Paid Online"]
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "placed",
+            "accepted",
+            "preparing",
+            "ready_for_pickup",
+            "dispatched",
+            "delivered",
+            "cancelled"
+          ]
+        },
+        "preferredCarrier": {
+          "type": "string",
+          "enum": ["Porter", "Rapido", "Either"]
+        },
+        "dispatchCarrier": {
+          "type": "string",
+          "enum": ["None", "Porter", "Rapido"]
+        },
+        "riderName": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "riderPhone": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "vehicleNumber": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "trackingRef": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "estimatedDeliveryFee": {
+          "type": "number"
+        },
+        "cancelReason": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "prepMinutes": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderNumber",
+        "customerUid",
+        "customerEmail",
+        "customerName",
+        "customerPhone",
+        "deliveryAddress",
+        "deliveryNotes",
+        "items",
+        "subtotal",
+        "packagingFee",
+        "totalAmount",
+        "paymentMethod",
+        "status",
+        "preferredCarrier",
+        "dispatchCarrier",
+        "riderName",
+        "riderPhone",
+        "vehicleNumber",
+        "trackingRef",
+        "estimatedDeliveryFee",
+        "cancelReason",
+        "prepMinutes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PartnerBriefing": {
+      "title": "PartnerBriefing",
+      "description": "Saved AI operations briefing or dispatch recommendation for the restaurant partner.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["title", "summary", "createdAt"]
+    },
+    "PartnerStaff": {
+      "title": "PartnerStaff",
+      "description": "Authorized kitchen/partner Gmail account (e.g. Mom or kitchen manager) granted access to view and manage orders.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "addedBy": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "label", "addedBy", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/menu_items/{itemId}": {
+      "schema": { "$ref": "#/entities/MenuItem" },
+      "description": "Publicly readable menu items for Mallis South Kitchen, managed by the restaurant partner."
+    },
+    "/restaurant_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/RestaurantSettings" },
+      "description": "Global kitchen status and manual dispatch settings."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders isolated by customerUid or accessible to the restaurant partner."
+    },
+    "/partner_briefings/{briefingId}": {
+      "schema": { "$ref": "#/entities/PartnerBriefing" },
+      "description": "AI operations briefings saved by the restaurant partner."
+    },
+    "/partner_staff/{staffEmail}": {
+      "schema": { "$ref": "#/entities/PartnerStaff" },
+      "description": "Authorized family/kitchen partner accounts allowed to view and manage live orders."
+    }
+  }
+}

@@ -1,0 +1,202 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Hardened Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+    function incoming() {
+      return request.resource.data;
+    }
+    function existing() {
+      return resource.data;
+    }
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+    function isPartnerAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'malleswari9885@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // 3. Validation Blueprints
+    function isValidMenuItem(data) {
+      return data.keys().hasAll([
+          'name', 'category', 'description', 'price', 'isVeg',
+          'isAvailable', 'isBestseller', 'spiceLevel', 'prepMinutes',
+          'imageKey', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'name', 'category', 'description', 'price', 'isVeg',
+          'isAvailable', 'isBestseller', 'spiceLevel', 'prepMinutes',
+          'imageKey', 'updatedAt'
+        ])
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 100
+        && data.category in ['Dosas & Tiffins', 'Rice & Biryanis', 'Curries & Parotta', 'Filter Coffee & Sweets']
+        && data.description is string && data.description.size() >= 1 && data.description.size() <= 400
+        && data.price is number && data.price > 0 && data.price <= 50000
+        && data.isVeg is bool
+        && data.isAvailable is bool
+        && data.isBestseller is bool
+        && data.spiceLevel in ['Mild', 'Medium', 'Spicy']
+        && data.prepMinutes is number && data.prepMinutes >= 1 && data.prepMinutes <= 120
+        && data.imageKey is string && data.imageKey.size() <= 300
+        && data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    function isValidSettings(data) {
+      return data.keys().hasAll([
+          'isOpen', 'defaultPrepMinutes', 'manualDispatchOnly', 'announcement', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'isOpen', 'defaultPrepMinutes', 'manualDispatchOnly', 'announcement', 'updatedAt'
+        ])
+        && data.isOpen is bool
+        && data.defaultPrepMinutes is number && data.defaultPrepMinutes >= 5 && data.defaultPrepMinutes <= 90
+        && data.manualDispatchOnly is bool
+        && data.announcement is string && data.announcement.size() <= 200
+        && data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    function isValidOrder(data) {
+      return data.keys().hasAll([
+          'orderNumber', 'customerUid', 'customerEmail', 'customerName', 'customerPhone',
+          'deliveryAddress', 'deliveryNotes', 'items', 'subtotal', 'packagingFee',
+          'totalAmount', 'paymentMethod', 'status', 'preferredCarrier', 'dispatchCarrier',
+          'riderName', 'riderPhone', 'vehicleNumber', 'trackingRef',
+          'estimatedDeliveryFee', 'cancelReason', 'prepMinutes', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'orderNumber', 'customerUid', 'customerEmail', 'customerName', 'customerPhone',
+          'deliveryAddress', 'deliveryNotes', 'items', 'subtotal', 'packagingFee',
+          'totalAmount', 'paymentMethod', 'status', 'preferredCarrier', 'dispatchCarrier',
+          'riderName', 'riderPhone', 'vehicleNumber', 'trackingRef',
+          'estimatedDeliveryFee', 'cancelReason', 'prepMinutes', 'createdAt', 'updatedAt'
+        ])
+        && data.orderNumber is string && data.orderNumber.size() >= 1 && data.orderNumber.size() <= 24
+        && data.customerUid is string && isValidId(data.customerUid)
+        && data.customerEmail is string && data.customerEmail.size() >= 3 && data.customerEmail.size() <= 160
+        && data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 80
+        && data.customerPhone is string && data.customerPhone.size() >= 7 && data.customerPhone.size() <= 20
+        && data.deliveryAddress is string && data.deliveryAddress.size() >= 5 && data.deliveryAddress.size() <= 300
+        && data.deliveryNotes is string && data.deliveryNotes.size() <= 200
+        && data.items is list && data.items.size() >= 1 && data.items.size() <= 25
+        && data.items[0] is map
+        && data.items[0].name is string && data.items[0].name.size() >= 1 && data.items[0].name.size() <= 100
+        && data.items[0].quantity is number && data.items[0].quantity >= 1 && data.items[0].quantity <= 50
+        && data.items[0].price is number && data.items[0].price > 0
+        && data.subtotal is number && data.subtotal >= 0 && data.subtotal <= 500000
+        && data.packagingFee is number && data.packagingFee >= 0 && data.packagingFee <= 5000
+        && data.totalAmount is number && data.totalAmount > 0 && data.totalAmount <= 505000
+        && data.paymentMethod in ['UPI on Delivery', 'Cash on Delivery', 'Paid Online']
+        && data.status in ['placed', 'accepted', 'preparing', 'ready_for_pickup', 'dispatched', 'delivered', 'cancelled']
+        && data.preferredCarrier in ['Porter', 'Rapido', 'Either']
+        && data.dispatchCarrier in ['None', 'Porter', 'Rapido']
+        && data.riderName is string && data.riderName.size() <= 80
+        && data.riderPhone is string && data.riderPhone.size() <= 20
+        && data.vehicleNumber is string && data.vehicleNumber.size() <= 30
+        && data.trackingRef is string && data.trackingRef.size() <= 80
+        && data.estimatedDeliveryFee is number && data.estimatedDeliveryFee >= 0 && data.estimatedDeliveryFee <= 5000
+        && data.cancelReason is string && data.cancelReason.size() <= 200
+        && data.prepMinutes is number && data.prepMinutes >= 5 && data.prepMinutes <= 120
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp && data.updatedAt == request.time;
+    }
+
+    function isValidBriefing(data) {
+      return data.keys().hasAll(['title', 'summary', 'createdAt'])
+        && data.keys().hasOnly(['title', 'summary', 'createdAt'])
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 120
+        && data.summary is string && data.summary.size() >= 1 && data.summary.size() <= 2500
+        && data.createdAt is timestamp && data.createdAt == request.time;
+    }
+
+    // 4. Collection Rules
+    match /admins/{uid} {
+      allow get: if isValidId(uid) && isSignedIn() && request.auth.uid == uid;
+      allow list, create, update, delete: if false;
+    }
+
+    match /menu_items/{itemId} {
+      allow get: if isValidId(itemId);
+      allow list: if true;
+      allow create: if isPartnerAdmin() && isValidId(itemId) && isValidMenuItem(incoming());
+      allow update: if isPartnerAdmin() && isValidId(itemId) && isValidMenuItem(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'category', 'description', 'price', 'isVeg',
+          'isAvailable', 'isBestseller', 'spiceLevel', 'prepMinutes',
+          'imageKey', 'updatedAt'
+        ]);
+      allow delete: if isPartnerAdmin() && isValidId(itemId);
+    }
+
+    match /restaurant_settings/{settingId} {
+      allow get: if isValidId(settingId) && settingId == 'main';
+      allow list: if false;
+      allow create: if isPartnerAdmin() && isValidId(settingId) && settingId == 'main' && isValidSettings(incoming());
+      allow update: if isPartnerAdmin() && isValidId(settingId) && settingId == 'main' && isValidSettings(incoming())
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'isOpen', 'defaultPrepMinutes', 'manualDispatchOnly', 'announcement', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    match /orders/{orderId} {
+      allow get: if isValidId(orderId) && (
+        isPartnerAdmin() ||
+        (isVerifiedUser() && existing().customerUid == request.auth.uid)
+      );
+      allow list: if isPartnerAdmin() || (
+        isVerifiedUser() && resource.data.customerUid == request.auth.uid
+      );
+      allow create: if isVerifiedUser()
+        && isValidId(orderId)
+        && isValidOrder(incoming())
+        && incoming().customerUid == request.auth.uid
+        && incoming().status == 'placed'
+        && incoming().dispatchCarrier == 'None'
+        && incoming().createdAt == request.time;
+      allow update: if isVerifiedUser()
+        && isValidId(orderId)
+        && isValidOrder(incoming())
+        && incoming().customerUid == existing().customerUid
+        && incoming().createdAt == existing().createdAt
+        && (!(existing().status in ['delivered', 'cancelled']) || isPartnerAdmin())
+        && (
+          (isPartnerAdmin() && (
+            // Action: Partner status update (accept, prepare, ready, deliver)
+            (incoming().diff(existing()).affectedKeys().hasOnly(['status', 'prepMinutes', 'cancelReason', 'updatedAt'])) ||
+            // Action: Manual Porter or Rapido dispatch assignment
+            (incoming().diff(existing()).affectedKeys().hasOnly([
+              'status', 'dispatchCarrier', 'riderName', 'riderPhone',
+              'vehicleNumber', 'trackingRef', 'estimatedDeliveryFee', 'updatedAt'
+            ]))
+          )) ||
+          // Action: Customer cancels own order while still placed
+          (existing().customerUid == request.auth.uid
+            && existing().status == 'placed'
+            && incoming().status == 'cancelled'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'cancelReason', 'updatedAt']))
+        );
+      allow delete: if false;
+    }
+
+    match /partner_briefings/{briefingId} {
+      allow get: if isValidId(briefingId) && isPartnerAdmin();
+      allow list: if isPartnerAdmin();
+      allow create: if isPartnerAdmin() && isValidId(briefingId) && isValidBriefing(incoming());
+      allow update: if false;
+      allow delete: if isPartnerAdmin() && isValidId(briefingId);
+    }
+  }
+}
