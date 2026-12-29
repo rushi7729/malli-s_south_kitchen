@@ -1,9 +1,9 @@
 import { MenuItem, RestaurantSettings } from '../types';
 
-export const MALLIS_LOGO_IMAGE = '/src/assets/images/mallis_flame_logo_1798557841961.jpg';
-export const HERO_BANNER_IMAGE = '/src/assets/images/hero_south_indian_feast_1797569185748.jpg';
-export const COMMERCIAL_HERO_IMAGE = '/src/assets/images/hero_commercial_feast_1798556571900.jpg';
-export const EDITORIAL_BIRYANI_IMAGE = '/src/assets/images/editorial_spice_biryani_1798556571447.jpg';
+export const MALLIS_LOGO_IMAGE = '/images/mallis_flame_logo_1798557841961.jpg';
+export const HERO_BANNER_IMAGE = '/images/hero_south_indian_feast_1797569185748.jpg';
+export const COMMERCIAL_HERO_IMAGE = '/images/hero_commercial_feast_1798556571900.jpg';
+export const EDITORIAL_BIRYANI_IMAGE = '/images/editorial_spice_biryani_1798556571447.jpg';
 
 export const OWNLY_OFFICIAL_URL = 'https://ownly.food';
 export const OWNLY_PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.ownly.food';
@@ -19,17 +19,17 @@ export function buildWhatsAppOrderUrl(dishName?: string, price?: number, phone =
 }
 
 export const DISH_IMAGES = {
-  gheeRoast: '/src/assets/images/dish_ghee_roast_dosa_1797569185952.jpg',
-  karamDosa: '/src/assets/images/dish_karam_dosa_1798557074940.jpg',
-  buttonIdli: '/src/assets/images/dish_button_idli_1798557074392.jpg',
-  idliVada: '/src/assets/images/dish_idli_vada_combo_1797569187057.jpg',
-  tomatoRice: '/src/assets/images/dish_tomato_rice_1798557074363.jpg',
-  mirchiBajji: '/src/assets/images/dish_mirchi_bajji_1798557072854.jpg',
-  vegAppam: '/src/assets/images/dish_veg_appam_1798557074571.jpg',
-  biryani: '/src/assets/images/dish_chettinad_biryani_1797569186337.jpg',
-  parotta: '/src/assets/images/dish_malabar_parotta_1797569185414.jpg',
-  filterCoffee: '/src/assets/images/dish_filter_coffee_1797569187259.jpg',
-  semiyaKesari: '/src/assets/images/dish_semiya_kesari_1798558498600.jpg',
+  gheeRoast: '/images/dish_ghee_roast_dosa_1797569185952.jpg',
+  karamDosa: '/images/dish_karam_dosa_1798557074940.jpg',
+  buttonIdli: '/images/dish_button_idli_1798557074392.jpg',
+  idliVada: '/images/dish_idli_vada_combo_1797569187057.jpg',
+  tomatoRice: '/images/dish_tomato_rice_1798557074363.jpg',
+  mirchiBajji: '/images/dish_mirchi_bajji_1798557072854.jpg',
+  vegAppam: '/images/dish_veg_appam_1798557074571.jpg',
+  biryani: '/images/dish_chettinad_biryani_1797569186337.jpg',
+  parotta: '/images/dish_malabar_parotta_1797569185414.jpg',
+  filterCoffee: '/images/dish_filter_coffee_1797569187259.jpg',
+  semiyaKesari: '/images/dish_semiya_kesari_1798558498600.jpg',
 } as const;
 
 export const DEFAULT_RESTAURANT_SETTINGS: RestaurantSettings = {

@@ -24,6 +24,78 @@ const QUICK_PROMPTS = [
   'Evening snack idea',
 ];
 
+function pickDishesLocally(
+  query: string,
+  menuItems: MenuItem[],
+): { reply: string; recommendedDishIds: string[] } {
+  const q = query.toLowerCase();
+  const available = menuItems.filter((item) => item.isAvailable);
+  if (available.length === 0) {
+    return {
+      reply: 'Our menu is refreshing right now — check back in a moment!',
+      recommendedDishIds: [],
+    };
+  }
+
+  const wantsVeg = /\b(veg|vegetarian|no egg|without egg|plant)\b/.test(q) && !/\bnon[\s-]?veg\b/.test(q);
+  const wantsEgg = /\b(egg|non[\s-]?veg|protein)\b/.test(q);
+  const wantsMild = /\b(mild|kid|kids|child|not spicy|soft|light|gentle)\b/.test(q);
+  const wantsSpicy = /\b(spicy|hot|fiery|karam|mysore|chilli|mirchi)\b/.test(q);
+  const wantsSweet = /\b(sweet|dessert|kesari|halwa|drink|coffee)\b/.test(q);
+  const wantsSnack = /\b(snack|evening|bajji|crispy|starter|fritter)\b/.test(q);
+  const wantsRice = /\b(rice|lunch|dinner|sambar rice|lemon|tomato|filling)\b/.test(q);
+  const wantsIdli = /\b(idli|idly|button|mini|steam|appam|paniyaram)\b/.test(q);
+  const wantsDosa = /\b(dosa|roast|masala|sponge|onion|ghee|breakfast|tiffin)\b/.test(q);
+
+  const budgetMatch = q.match(/(?:under|below|max|less than|<=?)\s*(?:₹|rs\.?|inr)?\s*(\d{2,4})/);
+  const budget = budgetMatch ? Number(budgetMatch[1]) : null;
+  const words = q.split(/[^a-z0-9]+/).filter((w) => w.length >= 3);
+
+  const scored = available
+    .filter((item) => (!wantsVeg || item.isVeg))
+    .map((item) => {
+      let score = item.isBestseller ? 1.5 : 0;
+      const hay = `${item.name} ${item.description} ${item.category}`.toLowerCase();
+
+      for (const word of words) {
+        if (item.name.toLowerCase().includes(word)) score += 4;
+        else if (hay.includes(word)) score += 1.5;
+      }
+
+      if (wantsEgg && !item.isVeg) score += 5;
+      if (wantsMild && item.spiceLevel === 'Mild') score += 4;
+      if (wantsMild && item.spiceLevel === 'Spicy') score -= 3;
+      if (wantsSpicy && item.spiceLevel === 'Spicy') score += 4;
+      if (wantsSweet && item.category === 'Filter Coffee & Sweets') score += 6;
+      if (wantsSnack && (item.category === 'Curries & Parotta' || /bajji|appam/.test(hay))) score += 5;
+      if (wantsRice && item.category === 'Rice & Biryanis') score += 5;
+      if (wantsIdli && /idli|idly|appam/.test(hay)) score += 5;
+      if (wantsDosa && /dosa/.test(hay)) score += 4;
+      if (budget !== null) {
+        if (item.price <= budget) score += 3;
+        else score -= 6;
+      }
+
+      return { item, score };
+    })
+    .sort((a, b) => b.score - a.score || a.item.price - b.item.price);
+
+  const picks = (
+    budget !== null
+      ? scored.filter((s) => s.item.price <= budget).slice(0, 3)
+      : scored.slice(0, 3)
+  ).map((s) => s.item);
+
+  const finalPicks = picks.length > 0 ? picks : scored.slice(0, 3).map((s) => s.item);
+  const names = finalPicks.map((p) => p.name).join(', ');
+  const budgetNote = budget !== null ? ` under ₹${budget}` : '';
+
+  return {
+    reply: `Great pick${budgetNote}! Try ${names} — freshly made at Malli's South Kitchen. Tap WhatsApp or Ownly on any dish below to order.`,
+    recommendedDishIds: finalPicks.map((p) => p.id),
+  };
+}
+
 export function MallisAiPanel({
   menuItems,
   ownlyUrl = OWNLY_OFFICIAL_URL,
@@ -68,6 +140,20 @@ export function MallisAiPanel({
           history: nextHistory.slice(-6),
         }),
       });
+      const contentType = res.headers.get('content-type') || '';
+      if (!contentType.includes('application/json') || !res.ok) {
+        const localPick = pickDishesLocally(query, menuItems);
+        setMessages((prev) => [
+          ...prev,
+          {
+            role: 'assistant',
+            text: localPick.reply,
+            recommendedDishIds: localPick.recommendedDishIds,
+          },
+        ]);
+        return;
+      }
+
       const rawText = await res.text();
       let data: Record<string, unknown> = {};
       try {
@@ -76,21 +162,40 @@ export function MallisAiPanel({
       } catch {
         data = {};
       }
-      if (!res.ok) {
-        throw new Error(typeof data.error === 'string' ? data.error : 'Kitchen AI is taking a quick break.');
+      if (typeof data.reply !== 'string') {
+        const localPick = pickDishesLocally(query, menuItems);
+        setMessages((prev) => [
+          ...prev,
+          {
+            role: 'assistant',
+            text: localPick.reply,
+            recommendedDishIds: localPick.recommendedDishIds,
+          },
+        ]);
+        return;
       }
+      const replyText = data.reply;
+      const dishIds = Array.isArray(data.recommendedDishIds)
+        ? (data.recommendedDishIds as string[])
+        : [];
       setMessages((prev) => [
         ...prev,
         {
           role: 'assistant',
-          text: typeof data.reply === 'string' ? data.reply : 'Here are a few tasty dishes from our kitchen.',
-          recommendedDishIds: Array.isArray(data.recommendedDishIds)
-            ? (data.recommendedDishIds as string[])
-            : [],
+          text: replyText,
+          recommendedDishIds: dishIds,
         },
       ]);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not reach Kitchen AI.');
+    } catch {
+      const localPick = pickDishesLocally(query, menuItems);
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: 'assistant',
+          text: localPick.reply,
+          recommendedDishIds: localPick.recommendedDishIds,
+        },
+      ]);
     } finally {
       setLoading(false);
     }

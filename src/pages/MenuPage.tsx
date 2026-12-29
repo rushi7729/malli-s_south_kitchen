@@ -296,14 +296,16 @@ export function MenuPage({
           </div>
         )}
 
-        {/* Automated Weekly Check Panel */}
-        <OwnlySyncPanel
-          syncStatus={ownlySync}
-          customerSession={customerSession}
-          isGoogleSignedIn={isGoogleSignedIn}
-          onOpenSignIn={onOpenSignIn}
-          onSyncUpdated={onSyncUpdated}
-        />
+        {/* Owner-only Weekly Ownly Menu Check (hidden from regular visitors) */}
+        {(customerSession || isGoogleSignedIn) && ownlySync && (
+          <OwnlySyncPanel
+            syncStatus={ownlySync}
+            customerSession={customerSession}
+            isGoogleSignedIn={isGoogleSignedIn}
+            onOpenSignIn={onOpenSignIn}
+            onSyncUpdated={onSyncUpdated}
+          />
+        )}
       </div>
     </div>
   );

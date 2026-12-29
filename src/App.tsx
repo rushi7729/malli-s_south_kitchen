@@ -125,7 +125,8 @@ export default function App() {
     async function loadSync() {
       try {
         const res = await fetch('/api/ownly/sync-status', { signal: controller.signal });
-        if (res.ok && active) {
+        const contentType = res.headers.get('content-type') || '';
+        if (res.ok && contentType.includes('application/json') && active) {
           const data = (await res.json()) as OwnlySyncStatus;
           setOwnlySync(data);
         }

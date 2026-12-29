@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Lock, User as UserIcon, X } from 'lucide-react';
 import { loginCustomer, registerCustomer } from '../lib/authClient';
-import { signInWithGoogle } from '../lib/firebase';
+import { registerWithEmail, signInWithEmail, signInWithGoogle } from '../lib/firebase';
 import { CustomerSession } from '../types';
 
 interface CustomerAuthModalProps {
@@ -35,20 +35,68 @@ export function CustomerAuthModal({
 
   if (!isOpen) return null;
 
+  function formatFirebaseAuthError(err: unknown, fallback: string): string {
+    const msg = err instanceof Error ? err.message : '';
+    if (msg.includes('unauthorized-domain')) {
+      return 'Add your Netlify website domain in Firebase Authentication → Settings → Authorized domains.';
+    }
+    if (msg.includes('operation-not-allowed')) {
+      return 'Turn on Email/Password in Firebase Authentication → Sign-in method (or use Continue with Google).';
+    }
+    if (msg.includes('email-already-in-use')) {
+      return 'An account with this email already exists. Switch to Sign In.';
+    }
+    if (msg.includes('invalid-credential') || msg.includes('wrong-password') || msg.includes('user-not-found')) {
+      return 'Wrong email or password. Please check and try again.';
+    }
+    if (msg.includes('invalid-email')) {
+      return 'Please enter a valid email address.';
+    }
+    if (msg.includes('weak-password')) {
+      return 'Password must be at least 6 characters long.';
+    }
+    if (msg.includes('popup-blocked')) {
+      return 'Your browser blocked the Google popup. Please allow popups and try again.';
+    }
+    if (msg.includes('popup-closed-by-user')) {
+      return 'Google sign-in window was closed before finishing.';
+    }
+    return msg || fallback;
+  }
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError('');
     setLoading(true);
+    const identifier = username.trim();
+    const isEmail = identifier.includes('@');
     try {
-      const session =
-        mode === 'register'
-          ? await registerCustomer(username, password, displayName || username)
-          : await loginCustomer(username, password);
-      onSuccess(session);
-      setPassword('');
-      onClose();
+      if (isEmail) {
+        if (mode === 'register') {
+          await registerWithEmail(identifier, password, displayName);
+        } else {
+          await signInWithEmail(identifier, password);
+        }
+        onGoogleSuccess?.();
+        setPassword('');
+        onClose();
+      } else {
+        const session =
+          mode === 'register'
+            ? await registerCustomer(identifier, password, displayName || identifier)
+            : await loginCustomer(identifier, password);
+        onSuccess(session);
+        setPassword('');
+        onClose();
+      }
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to sign in.');
+      setError(
+        isEmail
+          ? formatFirebaseAuthError(err, 'Unable to sign in with email.')
+          : err instanceof Error
+            ? err.message
+            : 'Unable to sign in.',
+      );
     } finally {
       setLoading(false);
     }
@@ -62,7 +110,7 @@ export function CustomerAuthModal({
       onGoogleSuccess?.();
       onClose();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Google sign-in cancelled.');
+      setError(formatFirebaseAuthError(err, 'Google sign-in failed. Please try again.'));
     } finally {
       setLoading(false);
     }
@@ -82,7 +130,7 @@ export function CustomerAuthModal({
               {mode === 'login' ? 'Sign In' : 'Create Account'}
             </h2>
             <p className="text-xs text-white/60">
-              Manage your Ownly link &amp; weekly menu check
+              Sign in to your Malli&apos;s South Kitchen account
             </p>
           </div>
           <button
@@ -146,7 +194,7 @@ export function CustomerAuthModal({
 
             <div>
               <label className="block text-xs font-semibold text-[#1C1C1C] mb-1">
-                Username
+                Email or Username
               </label>
               <div className="relative">
                 <UserIcon className="w-4 h-4 text-[#696969] absolute left-3.5 top-1/2 -translate-y-1/2" />
@@ -154,11 +202,11 @@ export function CustomerAuthModal({
                   type="text"
                   required
                   minLength={3}
-                  maxLength={30}
+                  maxLength={100}
                   autoComplete="username"
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
-                  placeholder="letters, numbers, _ or ."
+                  placeholder="you@example.com"
                   className="w-full pl-10 pr-3.5 py-2.5 text-sm border border-[#E5E7EB] rounded-xl focus:outline-none focus:border-[#E23744]"
                 />
               </div>
