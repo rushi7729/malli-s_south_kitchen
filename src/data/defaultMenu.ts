@@ -5,7 +5,7 @@ export const HERO_BANNER_IMAGE = '/images/hero_south_indian_feast_1797569185748.
 export const COMMERCIAL_HERO_IMAGE = '/images/hero_commercial_feast_1798556571900.jpg';
 export const EDITORIAL_BIRYANI_IMAGE = '/images/editorial_spice_biryani_1798556571447.jpg';
 
-export const OWNLY_OFFICIAL_URL = 'https://ownly.food';
+export const OWNLY_OFFICIAL_URL = 'https://ownly.food/app/brand/br480314';
 export const OWNLY_PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.ownly.food';
 export const OWNLY_APP_STORE_URL = 'https://apps.apple.com/app/ownly-food-delivery-app/id6736463991';
 export const MALLIS_WHATSAPP_NUMBER = '917729829355';

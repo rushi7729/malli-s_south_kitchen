@@ -41,15 +41,15 @@ export function OwnlySyncPanel({
   onSyncUpdated,
 }: OwnlySyncPanelProps) {
   const [configOpen, setConfigOpen] = useState(false);
-  const [storeUrlInput, setStoreUrlInput] = useState(syncStatus?.ownlyStoreUrl || 'https://ownly.food');
+  const [storeUrlInput, setStoreUrlInput] = useState(syncStatus?.ownlyStoreUrl || 'https://ownly.food/app/brand/br480314');
   const [sourceUrlInput, setSourceUrlInput] = useState(syncStatus?.sourceUrl || '');
   const [autoEnabled, setAutoEnabled] = useState(syncStatus?.autoEnabled ?? true);
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState('');
   const [error, setError] = useState('');
 
-  const rawStoreUrl = syncStatus?.ownlyStoreUrl || 'https://ownly.food';
-  const storeUrl = /^https?:\/\//i.test(rawStoreUrl) ? rawStoreUrl : 'https://ownly.food';
+  const rawStoreUrl = syncStatus?.ownlyStoreUrl || 'https://ownly.food/app/brand/br480314';
+  const storeUrl = /^https?:\/\//i.test(rawStoreUrl) ? rawStoreUrl : 'https://ownly.food/app/brand/br480314';
   const latestLog = syncStatus?.history?.[0];
   const canEdit = Boolean(customerSession);
 
@@ -158,7 +158,7 @@ export function OwnlySyncPanel({
                 onOpenSignIn();
                 return;
               }
-              setStoreUrlInput(syncStatus?.ownlyStoreUrl || 'https://ownly.food');
+              setStoreUrlInput(syncStatus?.ownlyStoreUrl || 'https://ownly.food/app/brand/br480314');
               setSourceUrlInput(syncStatus?.sourceUrl || '');
               setAutoEnabled(syncStatus?.autoEnabled ?? true);
               setConfigOpen((v) => !v);
@@ -242,7 +242,7 @@ export function OwnlySyncPanel({
                 type="url"
                 value={storeUrlInput}
                 onChange={(e) => setStoreUrlInput(e.target.value)}
-                placeholder="https://ownly.food"
+                placeholder="https://ownly.food/app/brand/br480314"
                 className="w-full px-3.5 py-2 text-xs sm:text-sm bg-white border border-[#E5E7EB] rounded-xl focus:outline-none focus:border-[#E23744]"
               />
             </div>

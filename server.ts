@@ -173,7 +173,7 @@ function loadOwnlySyncState(): OwnlySyncState {
   const nextIso = new Date(Date.now() + SEVEN_DAYS_MS).toISOString();
 
   const defaults: OwnlySyncState = {
-    ownlyStoreUrl: safeLoadUrl(envStoreUrl, 'https://ownly.food'),
+    ownlyStoreUrl: safeLoadUrl(envStoreUrl, 'https://ownly.food/app/brand/br480314'),
     sourceUrl: safeLoadUrl(envSourceUrl, ''),
     autoEnabled: true,
     intervalDays: 7,
@@ -769,7 +769,7 @@ async function createServer() {
       if (typeof req.body?.ownlyStoreUrl === 'string') {
         const candidate = req.body.ownlyStoreUrl.trim();
         if (!candidate) {
-          state.ownlyStoreUrl = 'https://ownly.food';
+          state.ownlyStoreUrl = 'https://ownly.food/app/brand/br480314';
         } else if (candidate.length <= 500 && isSafePublicHttpsUrl(candidate)) {
           state.ownlyStoreUrl = candidate;
         } else {
