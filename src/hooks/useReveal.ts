@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
  * Scroll-reveal hook using IntersectionObserver (compositor-only opacity + transform).
  * Automatically respects prefers-reduced-motion via CSS and JS fallback.
  */
-export function useReveal<T extends HTMLElement = HTMLDivElement>(threshold = 0.14) {
+export function useReveal<T extends HTMLElement = HTMLDivElement>(threshold = 0.04) {
   const ref = useRef<T | null>(null);
   const [visible, setVisible] = useState(false);
 
@@ -30,7 +30,7 @@ export function useReveal<T extends HTMLElement = HTMLDivElement>(threshold = 0.
           }
         }
       },
-      { threshold, rootMargin: '0px 0px -40px 0px' },
+      { threshold, rootMargin: '0px 0px -20px 0px' },
     );
 
     observer.observe(node);

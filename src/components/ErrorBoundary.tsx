@@ -38,10 +38,10 @@ export class ErrorBoundary extends React.Component<
       }
 
       return (
-        <div className="min-h-screen bg-[#F8F8F8] flex items-center justify-center p-6">
-          <div className="max-w-lg w-full bg-white border border-[#E8E8E8] rounded-xl p-8">
-            <p className="text-xs font-medium text-[#E23744] mb-2">
-              Mallis South Kitchen · Notice
+        <div className="min-h-dvh bg-[#F8F8F8] flex items-center justify-center p-4 sm:p-6">
+          <div className="max-w-lg w-full bg-white border border-[#E8E8E8] rounded-2xl p-6 sm:p-8">
+            <p className="text-xs font-semibold text-[#E23744] mb-2">
+              Malli&apos;s South Kitchen · Notice
             </p>
             <h2 className="font-display text-2xl font-semibold text-[#1C1C1C] mb-3">
               Something interrupted your session
@@ -52,7 +52,7 @@ export class ErrorBoundary extends React.Component<
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="px-5 py-2.5 bg-[#E23744] text-white text-sm font-semibold rounded-lg hover:bg-[#cb2835] transition-colors cursor-pointer"
+              className="min-h-[44px] px-5 py-2.5 bg-[#E23744] text-white text-sm font-semibold rounded-xl hover:bg-[#cb2835] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E23744] focus-visible:ring-offset-2 transition-colors cursor-pointer"
             >
               Reload Application
             </button>

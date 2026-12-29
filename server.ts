@@ -1282,14 +1282,14 @@ async function createServer() {
         .join('\n');
 
       const interaction = await ai.interactions.create({
-        model: 'gemini-4-hydrogen',
+        model: 'gemini-helium',
         input: prompt,
         system_instruction:
           "You are the friendly Culinary Concierge for Malli's South Kitchen, a women-owned authentic South Indian home kitchen in Pune. " +
           'Recommend dishes ONLY from the provided LIVE MENU CATALOG that have isAvailable=true. ' +
           'Respect dietary needs (veg vs non-veg), spice tolerance, and budget. Keep replies warm, crisp, and under 80 words. ' +
           'IMPORTANT: Ordering is available through Ownly or WhatsApp — invite the customer to tap "Order on Ownly" or "WhatsApp" on any recommended dish.',
-        generation_config: { thinking_level: 'low' },
+        generation_config: { thinking_level: 'minimal' },
         response_format: {
           type: 'text',
           mime_type: 'application/json',

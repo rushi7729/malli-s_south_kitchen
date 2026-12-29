@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Coffee, Flame, UtensilsCrossed } from 'lucide-react';
 import { MenuCategory } from '../types';
 
@@ -109,18 +109,38 @@ function SvgDishArtwork({
 
 export function DishMedia({ imageKey, name, category, className = '' }: DishMediaProps) {
   const [failed, setFailed] = useState(false);
-  const isImageUrl = imageKey && !imageKey.startsWith('svg:') && !failed;
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+    setLoaded(false);
+  }, [imageKey]);
+
+  const isImageUrl = Boolean(imageKey && !imageKey.startsWith('svg:') && !failed);
 
   return (
-    <div className={`relative overflow-hidden bg-[#F4F4F5] ${className}`}>
+    <div className={`relative overflow-hidden bg-[#ECEEF1] ${className}`}>
       {isImageUrl ? (
-        <img
-          src={imageKey}
-          alt={name}
-          referrerPolicy="no-referrer"
-          onError={() => setFailed(true)}
-          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-        />
+        <>
+          {!loaded && (
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 bg-[#ECEEF1] animate-pulse"
+            />
+          )}
+          <img
+            src={imageKey}
+            alt={`${name} — ${category} from Malli's South Kitchen`}
+            loading="lazy"
+            decoding="async"
+            referrerPolicy="no-referrer"
+            onLoad={() => setLoaded(true)}
+            onError={() => setFailed(true)}
+            className={`w-full h-full object-cover transition-all duration-300 group-hover:scale-[1.03] ${
+              loaded ? 'opacity-100' : 'opacity-0'
+            }`}
+          />
+        </>
       ) : (
         <SvgDishArtwork imageKey={imageKey} category={category} name={name} />
       )}

@@ -2,19 +2,28 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Malli's South Kitchen — Order on Ownly</title>
     <meta
       name="description"
-      content="Explore authentic home-style South Indian dosas, idlys, rice specials, and snacks from Malli's South Kitchen in Pune. Order on Ownly."
+      content="Fresh homemade South Indian dosas, soft button idlis, tomato rice, and crispy mirchi bajji from Malli's South Kitchen in Mundhwa, Pune. Order on Ownly or WhatsApp."
     />
-    <meta property="og:title" content="Malli's South Kitchen" />
+    <meta property="og:site_name" content="Malli's South Kitchen" />
+    <meta property="og:title" content="Malli's South Kitchen — Order on Ownly" />
     <meta
       property="og:description"
-      content="Explore authentic home-style South Indian dosas, idlys, rice specials, and snacks from Malli's South Kitchen in Pune. Order on Ownly."
+      content="Fresh homemade South Indian dosas, soft button idlis, tomato rice, and crispy mirchi bajji from Mundhwa, Pune. Order directly on Ownly or WhatsApp."
     />
     <meta property="og:type" content="website" />
+    <meta property="og:image" content="/images/hero_commercial_feast_1798556571900.jpg" />
+    <meta property="og:image:alt" content="Fresh crispy dosas, idlis, and South Indian dishes from Malli's South Kitchen" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Malli's South Kitchen — Order on Ownly" />
+    <meta
+      name="twitter:description"
+      content="Homemade South Indian dosas, idlis, rice specials, and snacks in Pune. Order on Ownly or WhatsApp."
+    />
+    <meta name="twitter:image" content="/images/hero_commercial_feast_1798556571900.jpg" />
     <meta name="theme-color" content="#09090B" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -29,9 +38,71 @@
       href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "name": "Malli's South Kitchen",
+        "description": "Women-owned home-style South Indian kitchen in Mundhwa, Pune serving fresh dosas, idlis, rice specials, snacks, and sweets.",
+        "servesCuisine": "South Indian",
+        "telephone": "+917729829355",
+        "priceRange": "₹",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Mundhwa, Pune",
+          "addressRegion": "Maharashtra",
+          "addressCountry": "IN"
+        },
+        "image": "/images/hero_commercial_feast_1798556571900.jpg"
+      }
+    </script>
+    <style>
+      #boot-loader {
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        background: #09090b;
+        color: #ffffff;
+        font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        padding: 24px;
+        text-align: center;
+      }
+      #boot-loader .boot-ring {
+        width: 34px;
+        height: 34px;
+        border-radius: 9999px;
+        border: 3px solid rgba(255, 255, 255, 0.16);
+        border-top-color: #e23744;
+        animation: bootSpin 0.8s linear infinite;
+      }
+      @keyframes bootSpin {
+        to { transform: rotate(360deg); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #boot-loader .boot-ring { animation: none; }
+      }
+    </style>
   </head>
   <body class="bg-[#09090B] text-[#1C1C1C] antialiased selection:bg-[#E23744] selection:text-white">
-    <div id="root"></div>
+    <div id="root">
+      <div id="boot-loader" role="status" aria-live="polite">
+        <div class="boot-ring" aria-hidden="true"></div>
+        <p style="font-size: 18px; font-weight: 700; margin: 0;">Malli's South Kitchen</p>
+        <p style="font-size: 13px; color: rgba(255,255,255,0.62); margin: 0;">Loading fresh menu…</p>
+      </div>
+    </div>
+    <noscript>
+      <div style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;background:#09090b;color:#fff;font-family:sans-serif;text-align:center;">
+        <h1 style="font-size:24px;margin-bottom:8px;">Malli's South Kitchen</h1>
+        <p style="color:rgba(255,255,255,0.75);max-width:420px;line-height:1.5;margin-bottom:16px;">
+          Please enable JavaScript to browse our full menu, or order directly on Ownly or WhatsApp (+91 77298 29355).
+        </p>
+        <a href="https://ownly.food/app/brand/br480314" style="display:inline-block;padding:12px 20px;background:#e23744;color:#fff;border-radius:10px;text-decoration:none;font-weight:700;">Order on Ownly</a>
+      </div>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

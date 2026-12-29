@@ -127,9 +127,9 @@ export function HomePage({
   const [activeSlideIdx, setActiveSlideIdx] = useState(0);
   const heroParallax = useHeroParallax(0.16, 80);
 
-  const bentoReveal = useReveal(0.1);
-  const bestsellersReveal = useReveal(0.1);
-  const studioReveal = useReveal(0.1);
+  const bentoReveal = useReveal(0.04);
+  const bestsellersReveal = useReveal(0.04);
+  const studioReveal = useReveal(0.04);
 
   const rawOwnlyUrl = ownlySync?.ownlyStoreUrl || OWNLY_OFFICIAL_URL;
   const ownlyUrl = /^https?:\/\//i.test(rawOwnlyUrl) ? rawOwnlyUrl : OWNLY_OFFICIAL_URL;
@@ -170,6 +170,8 @@ export function HomePage({
                 <img
                   src={slide.image}
                   alt={slide.caption}
+                  decoding="async"
+                  fetchPriority={idx === 0 ? 'high' : 'low'}
                   referrerPolicy="no-referrer"
                   className={`w-full h-full object-cover object-center ${
                     isActive ? 'animate-hero-ken-burns' : 'scale-105'
@@ -206,23 +208,23 @@ export function HomePage({
               Fresh homemade South Indian dosas, soft button idlis, tomato rice, and crispy mirchi bajji — synced with Ownly so you always get real kitchen prices.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3.5 pt-2">
+            <div className="flex flex-wrap items-center gap-3 pt-2">
               <a
                 href={ownlyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#E23744] hover:bg-[#FF3B47] text-white text-sm font-bold rounded-xl transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 bg-[#E23744] hover:bg-[#FF3B47] active:bg-[#CB202D] text-white text-sm font-bold rounded-xl transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 Order on Ownly
-                <ExternalLink className="w-4 h-4" />
+                <ExternalLink className="w-4 h-4 shrink-0" />
               </a>
               <a
                 href={buildWhatsAppOrderUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#25D366] hover:bg-[#1EBE5D] text-[#052E16] text-sm font-bold rounded-xl transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-3 bg-[#25D366] hover:bg-[#1EBE5D] active:bg-[#16A34A] text-[#052E16] text-sm font-bold rounded-xl transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
-                <MessageCircle className="w-4 h-4" />
+                <MessageCircle className="w-4 h-4 shrink-0" />
                 WhatsApp Order
               </a>
               <a
@@ -231,16 +233,16 @@ export function HomePage({
                   e.preventDefault();
                   onOpenMenu('All');
                 }}
-                className="inline-flex items-center gap-2 px-5 py-3.5 bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/20 text-white text-sm font-bold rounded-xl transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-3 bg-white/10 hover:bg-white/15 backdrop-blur-md border border-white/25 text-white text-sm font-bold rounded-xl transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 Explore All {liveCount} Dishes
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-4 h-4 shrink-0" />
               </a>
               <a
                 href="#ask-mallis-ai"
-                className="inline-flex items-center gap-2 px-5 py-3.5 text-white/85 hover:text-white text-sm font-semibold transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-3 text-white/90 hover:text-white text-sm font-semibold transition-colors whitespace-nowrap rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF3B47]"
               >
-                <Sparkles className="w-4 h-4 text-[#FF3B47]" />
+                <Sparkles className="w-4 h-4 text-[#FF3B47] shrink-0" />
                 Ask Menu AI
               </a>
             </div>
@@ -249,7 +251,7 @@ export function HomePage({
 
         {/* Interactive Bottom 4-Dish Spotlight Switcher */}
         <div className="relative z-10 max-w-7xl w-full mx-auto px-4 sm:px-6 pb-8">
-          <div className="border-t border-white/15 pt-5 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+          <div className="border-t border-white/15 pt-5 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
             {HERO_SLIDES.map((slide, idx) => {
               const active = idx === activeSlideIdx;
               return (
@@ -257,7 +259,7 @@ export function HomePage({
                   key={slide.id}
                   type="button"
                   onClick={() => setActiveSlideIdx(idx)}
-                  className="group text-left cursor-pointer focus:outline-none"
+                  className="group min-h-[44px] min-w-0 text-left cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF3B47] rounded-lg"
                 >
                   <div className="h-0.5 w-full bg-white/15 overflow-hidden mb-3">
                     {active ? (
@@ -345,28 +347,30 @@ export function HomePage({
                     e.preventDefault();
                     onOpenMenu(card.category);
                   }}
-                  className={`group relative overflow-hidden rounded-2xl border border-white/10 bg-[#111113] min-h-[260px] sm:min-h-[320px] ${card.spanClass}`}
+                  className={`group relative overflow-hidden rounded-2xl border border-white/10 bg-[#111113] min-h-[260px] sm:min-h-[320px] flex flex-col justify-end focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF3B47] ${card.spanClass}`}
                 >
                   <img
                     src={card.image}
-                    alt={card.title}
+                    alt={`${card.title} at Malli's South Kitchen`}
+                    loading="lazy"
+                    decoding="async"
                     referrerPolicy="no-referrer"
-                    className={`w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05] ${card.aspectClass}`}
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#09090B]/95 via-[#09090B]/35 to-transparent" />
-                  <div className="absolute inset-x-0 bottom-0 p-6 sm:p-7 flex items-end justify-between gap-4">
-                    <div className="max-w-md">
-                      <p className="text-[11px] font-mono-tabular uppercase tracking-wider text-white/65 tabular-nums">
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#09090B]/95 via-[#09090B]/45 to-transparent" />
+                  <div className="relative z-10 p-5 sm:p-7 flex items-end justify-between gap-4">
+                    <div className="max-w-md min-w-0">
+                      <p className="text-[11px] font-mono-tabular uppercase tracking-wider text-white/75 tabular-nums">
                         {count} {count === 1 ? 'dish' : 'dishes'} on Ownly
                       </p>
                       <h3 className="font-display text-2xl sm:text-3xl font-bold text-white mt-1 group-hover:text-[#FF3B47] transition-colors">
                         {card.title}
                       </h3>
-                      <p className="text-xs sm:text-sm text-white/75 mt-1.5 leading-relaxed">
+                      <p className="text-xs sm:text-sm text-white/80 mt-1.5 leading-relaxed">
                         {card.subtitle}
                       </p>
                     </div>
-                    <span className="w-10 h-10 rounded-xl bg-white/10 border border-white/20 text-white flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:bg-[#E23744] group-hover:border-[#E23744]">
+                    <span className="w-11 h-11 rounded-xl bg-white/10 border border-white/25 text-white flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:bg-[#E23744] group-hover:border-[#E23744]">
                       <ArrowUpRight className="w-4 h-4" />
                     </span>
                   </div>
@@ -440,26 +444,27 @@ export function HomePage({
                     <span className="font-mono-tabular text-lg font-bold text-[#1C1C1C] tabular-nums">
                       ₹{item.price}
                     </span>
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5">
                       <a
                         href={buildWhatsAppOrderUrl(item.name, item.price)}
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`Order ${item.name} on WhatsApp`}
                         title="Order on WhatsApp"
-                        className="inline-flex items-center gap-1.5 px-3 py-2.5 bg-[#ECFDF5] hover:bg-[#25D366] text-[#15803D] hover:text-[#052E16] border border-[#BBF7D0] hover:border-[#25D366] text-xs font-bold rounded-xl transition-colors whitespace-nowrap"
+                        className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 bg-[#ECFDF5] hover:bg-[#25D366] text-[#15803D] hover:text-[#052E16] border border-[#BBF7D0] hover:border-[#25D366] text-xs font-bold rounded-xl transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16A34A]"
                       >
-                        <MessageCircle className="w-3.5 h-3.5" />
+                        <MessageCircle className="w-3.5 h-3.5 shrink-0" />
                         WhatsApp
                       </a>
                       <a
                         href={ownlyUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-[#09090B] hover:bg-[#E23744] text-white text-xs font-bold tracking-wide rounded-xl transition-colors whitespace-nowrap"
+                        aria-label={`Order ${item.name} on Ownly`}
+                        className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 bg-[#09090B] hover:bg-[#E23744] active:bg-[#CB202D] text-white text-xs font-bold tracking-wide rounded-xl transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E23744]"
                       >
                         Ownly
-                        <ExternalLink className="w-3.5 h-3.5" />
+                        <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                       </a>
                     </div>
                   </div>

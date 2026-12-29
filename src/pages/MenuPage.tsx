@@ -82,20 +82,20 @@ export function MenuPage({
               <button
                 type="button"
                 onClick={() => setAiOpen((v) => !v)}
-                className={`inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-bold rounded-xl border transition-colors cursor-pointer whitespace-nowrap ${
+                className={`inline-flex items-center justify-center gap-2 min-h-[44px] px-4 text-xs sm:text-sm font-bold rounded-xl border transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
                   aiOpen
                     ? 'bg-[#E23744] text-white border-[#E23744]'
-                    : 'bg-white/10 backdrop-blur-md text-white border-white/20 hover:bg-white/15'
+                    : 'bg-white/10 backdrop-blur-md text-white border-white/25 hover:bg-white/15'
                 }`}
               >
                 {aiOpen ? (
                   <>
-                    <X className="w-4 h-4" />
+                    <X className="w-4 h-4 shrink-0" />
                     Hide AI
                   </>
                 ) : (
                   <>
-                    <Sparkles className="w-4 h-4 text-[#FF3B47]" />
+                    <Sparkles className="w-4 h-4 text-[#FF3B47] shrink-0" />
                     Ask Menu AI
                   </>
                 )}
@@ -104,39 +104,40 @@ export function MenuPage({
                 href={buildWhatsAppOrderUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#25D366] hover:bg-[#1EBE5D] text-[#052E16] text-xs sm:text-sm font-bold rounded-xl transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 bg-[#25D366] hover:bg-[#1EBE5D] active:bg-[#16A34A] text-[#052E16] text-xs sm:text-sm font-bold rounded-xl transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
-                <MessageCircle className="w-4 h-4" />
+                <MessageCircle className="w-4 h-4 shrink-0" />
                 WhatsApp
               </a>
               <a
                 href={ownlyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-[#E23744] hover:bg-[#FF3B47] text-white text-xs sm:text-sm font-bold rounded-xl transition-colors whitespace-nowrap"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 bg-[#E23744] hover:bg-[#FF3B47] active:bg-[#CB202D] text-white text-xs sm:text-sm font-bold rounded-xl transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 Open Ownly
-                <ExternalLink className="w-4 h-4" />
+                <ExternalLink className="w-4 h-4 shrink-0" />
               </a>
             </div>
           </div>
 
           <div className="flex flex-col md:flex-row md:items-center gap-3">
-            <div className="relative flex-1">
-              <Search className="w-4 h-4 text-white/50 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <div className="relative flex-1 min-w-0">
+              <Search className="w-4 h-4 text-white/60 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search plain dosa, karam dosa, button idli, tomato rice, mirchi bajji..."
-                className="w-full pl-10 pr-10 py-2.5 text-sm bg-white/10 backdrop-blur-md text-white placeholder:text-white/50 border border-white/15 rounded-xl focus:outline-none focus:border-[#E23744]"
+                aria-label="Search menu dishes"
+                placeholder="Search dosa, idli, tomato rice, bajji..."
+                className="w-full min-h-[44px] pl-10 pr-12 py-2.5 text-base sm:text-sm bg-white/10 backdrop-blur-md text-white placeholder:text-white/55 border border-white/20 rounded-xl focus:outline-none focus:border-[#E23744]"
               />
               {searchQuery && (
                 <button
                   type="button"
                   aria-label="Clear search"
                   onClick={() => setSearchQuery('')}
-                  className="p-1 text-white/60 hover:text-white absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer"
+                  className="w-11 h-11 flex items-center justify-center text-white/75 hover:text-white absolute right-0 top-1/2 -translate-y-1/2 cursor-pointer rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF3B47]"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -148,10 +149,10 @@ export function MenuPage({
               role="switch"
               aria-checked={vegOnly}
               onClick={() => setVegOnly((v) => !v)}
-              className={`inline-flex items-center gap-2.5 px-4 py-2.5 rounded-xl border text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+              className={`inline-flex items-center justify-center gap-2.5 min-h-[44px] px-4 rounded-xl border text-xs sm:text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22C55E] ${
                 vegOnly
-                  ? 'bg-[#052E16]/80 border-[#22C55E] text-[#86EFAC]'
-                  : 'bg-white/10 border-white/15 text-white hover:border-white/40'
+                  ? 'bg-[#052E16]/85 border-[#22C55E] text-[#86EFAC]'
+                  : 'bg-white/10 border-white/20 text-white hover:border-white/40'
               }`}
             >
               <VegIndicator isVeg />
@@ -160,7 +161,7 @@ export function MenuPage({
           </div>
 
           {/* Horizontal Category Tabs */}
-          <div className="flex items-center gap-2 overflow-x-auto pt-1">
+          <div className="flex items-center gap-2 overflow-x-auto -mx-4 px-4 sm:mx-0 sm:px-0 pt-1 pb-1">
             {(['All', ...MENU_CATEGORIES] as const).map((cat) => {
               const active = selectedCategory === cat;
               return (
@@ -168,10 +169,10 @@ export function MenuPage({
                   key={cat}
                   type="button"
                   onClick={() => onSelectCategory(cat)}
-                  className={`px-4 py-2 text-xs sm:text-sm font-semibold rounded-xl whitespace-nowrap shrink-0 transition-colors cursor-pointer ${
+                  className={`min-h-[44px] px-4 text-xs sm:text-sm font-semibold rounded-xl whitespace-nowrap shrink-0 transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
                     active
                       ? 'bg-[#E23744] text-white'
-                      : 'bg-white/10 border border-white/15 text-white/80 hover:text-white hover:bg-white/15'
+                      : 'bg-white/10 border border-white/20 text-white/85 hover:text-white hover:bg-white/15'
                   }`}
                 >
                   {cat === 'All' ? 'All Dishes' : CATEGORY_DISPLAY_LABELS[cat]}
@@ -210,7 +211,7 @@ export function MenuPage({
                 setVegOnly(false);
                 onSelectCategory('All');
               }}
-              className="px-6 py-2.5 bg-[#09090B] text-white text-xs font-bold rounded-xl hover:bg-[#E23744] transition-colors cursor-pointer"
+              className="min-h-[44px] px-6 py-2.5 bg-[#09090B] text-white text-xs sm:text-sm font-bold rounded-xl hover:bg-[#E23744] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E23744] focus-visible:ring-offset-2"
             >
               Reset Filters
             </button>
@@ -220,7 +221,7 @@ export function MenuPage({
             {filteredItems.map((item) => (
               <article
                 key={item.id}
-                className={`group rounded-2xl border bg-white overflow-hidden flex flex-col transition-all duration-300 hover:shadow-xl hover:-translate-y-1 ${
+                className={`group rounded-2xl border bg-white overflow-hidden flex flex-col transition-all duration-300 hover:shadow-xl hover:-translate-y-1 min-w-0 ${
                   item.isAvailable
                     ? 'border-[#EAEAEA]'
                     : 'border-[#EAEAEA] opacity-75'
@@ -233,21 +234,21 @@ export function MenuPage({
                   className="aspect-[4/3] w-full"
                 />
 
-                <div className="p-5 flex-1 flex flex-col justify-between gap-4">
-                  <div>
-                    <div className="flex items-center justify-between gap-2 text-xs text-[#696969]">
-                      <span className="inline-flex items-center gap-1.5">
+                <div className="p-5 flex-1 flex flex-col justify-between gap-4 min-w-0">
+                  <div className="min-w-0">
+                    <div className="flex items-center justify-between gap-2 text-xs text-[#52525B]">
+                      <span className="inline-flex items-center gap-1.5 min-w-0">
                         <VegIndicator isVeg={item.isVeg} />
-                        <span className="font-medium">
+                        <span className="font-medium truncate">
                           {CATEGORY_DISPLAY_LABELS[item.category]}
                         </span>
                       </span>
-                      <span className="font-mono-tabular tabular-nums">
+                      <span className="font-mono-tabular tabular-nums whitespace-nowrap shrink-0">
                         {item.spiceLevel} · {item.prepMinutes}m
                       </span>
                     </div>
 
-                    <h2 className="font-display text-lg sm:text-xl font-bold text-[#1C1C1C] mt-2 leading-snug">
+                    <h2 className="font-display text-lg sm:text-xl font-bold text-[#1C1C1C] mt-2 leading-snug break-words">
                       {item.name}
                     </h2>
 
@@ -257,7 +258,7 @@ export function MenuPage({
                       </p>
                     )}
 
-                    <p className="text-xs sm:text-sm text-[#696969] mt-1.5 line-clamp-2 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#52525B] mt-1.5 line-clamp-2 leading-relaxed">
                       {item.description}
                     </p>
                   </div>
@@ -267,26 +268,27 @@ export function MenuPage({
                       ₹{item.price}
                     </span>
 
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex flex-wrap items-center gap-1.5">
                       <a
                         href={buildWhatsAppOrderUrl(item.name, item.price)}
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={`Order ${item.name} on WhatsApp`}
                         title="Order on WhatsApp"
-                        className="inline-flex items-center gap-1.5 px-3 py-2.5 bg-[#ECFDF5] hover:bg-[#25D366] text-[#15803D] hover:text-[#052E16] border border-[#BBF7D0] hover:border-[#25D366] text-xs font-bold rounded-xl transition-colors whitespace-nowrap"
+                        className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 bg-[#ECFDF5] hover:bg-[#25D366] text-[#15803D] hover:text-[#052E16] border border-[#BBF7D0] hover:border-[#25D366] text-xs font-bold rounded-xl transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16A34A]"
                       >
-                        <MessageCircle className="w-3.5 h-3.5" />
+                        <MessageCircle className="w-3.5 h-3.5 shrink-0" />
                         WhatsApp
                       </a>
                       <a
                         href={ownlyUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-[#09090B] hover:bg-[#E23744] text-white text-xs font-bold tracking-wide rounded-xl transition-colors whitespace-nowrap"
+                        aria-label={`Order ${item.name} on Ownly`}
+                        className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-3.5 bg-[#09090B] hover:bg-[#E23744] active:bg-[#CB202D] text-white text-xs font-bold tracking-wide rounded-xl transition-colors whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E23744]"
                       >
                         Ownly
-                        <ExternalLink className="w-3.5 h-3.5" />
+                        <ExternalLink className="w-3.5 h-3.5 shrink-0" />
                       </a>
                     </div>
                   </div>

@@ -1,13 +1,13 @@
 {
   "id": "/",
-  "name": "Mallis South Kitchen",
-  "short_name": "Mallis",
-  "description": "Order fresh South Indian dosas, idlis, Chettinad biryanis, and filter coffee from Mallis South Kitchen.",
+  "name": "Malli's South Kitchen",
+  "short_name": "Malli's",
+  "description": "Fresh homemade South Indian dosas, soft button idlis, tomato rice, and crispy mirchi bajji from Malli's South Kitchen in Pune. Order on Ownly or WhatsApp.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#D62300",
+  "background_color": "#09090B",
+  "theme_color": "#09090B",
   "icons": [
     {
       "src": "/customer-192.png",

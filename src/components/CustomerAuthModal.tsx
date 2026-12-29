@@ -26,11 +26,16 @@ export function CustomerAuthModal({
 
   useEffect(() => {
     if (!isOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [isOpen, onClose]);
 
   if (!isOpen) return null;
@@ -118,18 +123,21 @@ export function CustomerAuthModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-[2px]"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="auth-modal-title"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-[2px] overflow-y-auto"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="w-full max-w-md bg-white rounded-2xl border border-[#EAEAEA] shadow-2xl overflow-hidden animate-page-enter">
-        <div className="flex items-center justify-between px-6 py-4 bg-[#09090B] text-white border-b border-white/10">
-          <div>
-            <h2 className="font-bubbly text-xl font-bold text-white">
+      <div className="w-full max-w-md max-h-[90dvh] overflow-y-auto bg-white rounded-2xl border border-[#EAEAEA] shadow-2xl animate-page-enter">
+        <div className="sticky top-0 z-10 flex items-center justify-between px-5 sm:px-6 py-4 bg-[#09090B] text-white border-b border-white/10">
+          <div className="min-w-0">
+            <h2 id="auth-modal-title" className="font-bubbly text-xl font-bold text-white">
               {mode === 'login' ? 'Sign In' : 'Create Account'}
             </h2>
-            <p className="text-xs text-white/60">
+            <p className="text-xs text-white/70">
               Sign in to your Malli&apos;s South Kitchen account
             </p>
           </div>
@@ -137,13 +145,13 @@ export function CustomerAuthModal({
             type="button"
             onClick={onClose}
             aria-label="Close sign in"
-            className="p-2 text-white/70 hover:text-white rounded-lg hover:bg-white/10 cursor-pointer"
+            className="w-11 h-11 flex items-center justify-center text-white/80 hover:text-white rounded-xl hover:bg-white/10 cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             <X className="w-5 h-5" />
           </button>
         </div>
 
-        <div className="p-6 space-y-5">
+        <div className="p-5 sm:p-6 space-y-5">
           <div className="grid grid-cols-2 gap-1 p-1 bg-[#F4F4F5] rounded-xl">
             <button
               type="button"
@@ -151,10 +159,10 @@ export function CustomerAuthModal({
                 setMode('login');
                 setError('');
               }}
-              className={`py-2 text-xs font-bold rounded-lg transition-colors cursor-pointer ${
+              className={`min-h-[44px] py-2 text-xs sm:text-sm font-bold rounded-lg transition-colors cursor-pointer ${
                 mode === 'login'
                   ? 'bg-white text-[#1C1C1C] shadow-xs'
-                  : 'text-[#696969] hover:text-[#1C1C1C]'
+                  : 'text-[#52525B] hover:text-[#1C1C1C]'
               }`}
             >
               Sign In
@@ -165,10 +173,10 @@ export function CustomerAuthModal({
                 setMode('register');
                 setError('');
               }}
-              className={`py-2 text-xs font-bold rounded-lg transition-colors cursor-pointer ${
+              className={`min-h-[44px] py-2 text-xs sm:text-sm font-bold rounded-lg transition-colors cursor-pointer ${
                 mode === 'register'
                   ? 'bg-white text-[#1C1C1C] shadow-xs'
-                  : 'text-[#696969] hover:text-[#1C1C1C]'
+                  : 'text-[#52525B] hover:text-[#1C1C1C]'
               }`}
             >
               New Account
@@ -187,7 +195,7 @@ export function CustomerAuthModal({
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
                   placeholder="e.g. Karthik"
-                  className="w-full px-3.5 py-2.5 text-sm border border-[#E5E7EB] rounded-xl focus:outline-none focus:border-[#E23744]"
+                  className="w-full min-h-[44px] px-3.5 py-2.5 text-base sm:text-sm border border-[#D4D4D8] rounded-xl focus:outline-none focus:border-[#E23744]"
                 />
               </div>
             )}
@@ -197,7 +205,7 @@ export function CustomerAuthModal({
                 Email or Username
               </label>
               <div className="relative">
-                <UserIcon className="w-4 h-4 text-[#696969] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <UserIcon className="w-4 h-4 text-[#52525B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
                   required
@@ -207,7 +215,7 @@ export function CustomerAuthModal({
                   value={username}
                   onChange={(e) => setUsername(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full pl-10 pr-3.5 py-2.5 text-sm border border-[#E5E7EB] rounded-xl focus:outline-none focus:border-[#E23744]"
+                  className="w-full min-h-[44px] pl-10 pr-3.5 py-2.5 text-base sm:text-sm border border-[#D4D4D8] rounded-xl focus:outline-none focus:border-[#E23744]"
                 />
               </div>
             </div>
@@ -217,7 +225,7 @@ export function CustomerAuthModal({
                 Password
               </label>
               <div className="relative">
-                <Lock className="w-4 h-4 text-[#696969] absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <Lock className="w-4 h-4 text-[#52525B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="password"
                   required
@@ -227,13 +235,13 @@ export function CustomerAuthModal({
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="At least 6 characters"
-                  className="w-full pl-10 pr-3.5 py-2.5 text-sm border border-[#E5E7EB] rounded-xl focus:outline-none focus:border-[#E23744]"
+                  className="w-full min-h-[44px] pl-10 pr-3.5 py-2.5 text-base sm:text-sm border border-[#D4D4D8] rounded-xl focus:outline-none focus:border-[#E23744]"
                 />
               </div>
             </div>
 
             {error && (
-              <p className="text-xs text-[#DC2626] bg-[#FEF2F2] border border-[#FECACA] rounded-lg px-3 py-2">
+              <p role="alert" className="text-xs text-[#B91C1C] bg-[#FEF2F2] border border-[#FECACA] rounded-lg px-3 py-2 break-words">
                 {error}
               </p>
             )}
@@ -241,7 +249,7 @@ export function CustomerAuthModal({
             <button
               type="submit"
               disabled={loading}
-              className="w-full py-3 bg-[#E23744] hover:bg-[#CB202D] disabled:bg-[#D1D5DB] text-white text-sm font-bold rounded-xl transition-colors cursor-pointer"
+              className="w-full min-h-[44px] py-3 bg-[#E23744] hover:bg-[#CB202D] disabled:bg-[#D1D5DB] disabled:text-[#52525B] text-white text-sm font-bold rounded-xl transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E23744] focus-visible:ring-offset-2"
             >
               {loading
                 ? 'Please wait...'
@@ -253,7 +261,7 @@ export function CustomerAuthModal({
 
           <div className="relative flex items-center py-1">
             <div className="flex-1 border-t border-[#EAEAEA]" />
-            <span className="px-3 text-[11px] font-semibold text-[#696969]">OR</span>
+            <span className="px-3 text-[11px] font-semibold text-[#52525B]">OR</span>
             <div className="flex-1 border-t border-[#EAEAEA]" />
           </div>
 
@@ -261,7 +269,7 @@ export function CustomerAuthModal({
             type="button"
             disabled={loading}
             onClick={() => void handleGoogle()}
-            className="w-full py-2.5 px-4 bg-white border border-[#E5E7EB] hover:border-[#1C1C1C] text-[#1C1C1C] text-xs font-bold rounded-xl transition-colors cursor-pointer"
+            className="w-full min-h-[44px] py-2.5 px-4 bg-white border border-[#D4D4D8] hover:border-[#1C1C1C] text-[#1C1C1C] text-xs sm:text-sm font-bold rounded-xl transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1C1C1C]"
           >
             Continue with Google
           </button>

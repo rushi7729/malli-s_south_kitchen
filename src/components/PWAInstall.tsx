@@ -96,6 +96,20 @@ export function PWAInstallButton({
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
   const [showGuide, setShowGuide] = useState(false);
 
+  useEffect(() => {
+    if (!showGuide) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setShowGuide(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [showGuide]);
+
   if (isInstalled) return null;
 
   if (isInstallable) {
@@ -103,7 +117,7 @@ export function PWAInstallButton({
       <button
         type="button"
         onClick={() => void install()}
-        className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+        className={`inline-flex items-center gap-1.5 min-h-[44px] text-xs font-semibold px-3 rounded-xl border transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E23744] ${
           dark
             ? 'border-white/25 text-white hover:bg-white/10'
             : 'border-[#E2E2E2] text-[#1C1C1C] hover:border-[#1C1C1C]'
@@ -121,7 +135,7 @@ export function PWAInstallButton({
         <button
           type="button"
           onClick={() => setShowGuide(true)}
-          className={`inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-lg border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+          className={`inline-flex items-center gap-1.5 min-h-[44px] text-xs font-semibold px-3 rounded-xl border transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E23744] ${
             dark
               ? 'border-white/25 text-white hover:bg-white/10'
               : 'border-[#E2E2E2] text-[#1C1C1C] hover:border-[#1C1C1C]'
@@ -132,19 +146,27 @@ export function PWAInstallButton({
         </button>
 
         {showGuide && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-            <div className="w-full max-w-sm rounded-2xl bg-white p-6 text-[#1C1C1C] shadow-xl">
-              <h3 className="font-display text-lg font-semibold">
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="pwa-guide-title"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-[2px] p-4"
+            onClick={(e) => {
+              if (e.target === e.currentTarget) setShowGuide(false);
+            }}
+          >
+            <div className="w-full max-w-sm max-h-[90dvh] overflow-y-auto rounded-2xl bg-white p-6 text-[#1C1C1C] shadow-xl">
+              <h3 id="pwa-guide-title" className="font-display text-lg font-semibold">
                 Install {appName}
               </h3>
-              <p className="mt-2 text-xs text-[#696969] leading-relaxed">
+              <p className="mt-2 text-xs text-[#52525B] leading-relaxed">
                 1. Tap the <strong>Share</strong> icon in Safari.<br />
                 2. Scroll down and tap <strong>Add to Home Screen</strong>.
               </p>
               <button
                 type="button"
                 onClick={() => setShowGuide(false)}
-                className="mt-4 w-full py-2 rounded-lg bg-[#1C1C1C] text-white text-xs font-semibold cursor-pointer"
+                className="mt-4 w-full min-h-[44px] rounded-xl bg-[#1C1C1C] text-white text-sm font-semibold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1C1C1C] focus-visible:ring-offset-2"
               >
                 Got it
               </button>

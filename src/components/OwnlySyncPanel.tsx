@@ -146,7 +146,7 @@ export function OwnlySyncPanel({
             type="button"
             disabled={busy}
             onClick={() => void handleCheckNow()}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-white border border-[#E5E7EB] hover:border-[#1C1C1C] text-[#1C1C1C] text-xs font-bold rounded-xl transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 bg-white border border-[#D4D4D8] hover:border-[#1C1C1C] text-[#1C1C1C] text-xs font-bold rounded-xl transition-colors cursor-pointer whitespace-nowrap"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${busy ? 'animate-spin' : ''}`} />
             {busy ? 'Checking...' : 'Check Now'}
@@ -163,7 +163,7 @@ export function OwnlySyncPanel({
               setAutoEnabled(syncStatus?.autoEnabled ?? true);
               setConfigOpen((v) => !v);
             }}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#09090B] hover:bg-[#E23744] text-white text-xs font-bold rounded-xl transition-colors cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 bg-[#09090B] hover:bg-[#E23744] text-white text-xs font-bold rounded-xl transition-colors cursor-pointer whitespace-nowrap"
           >
             <Settings2 className="w-3.5 h-3.5" />
             Ownly Link
@@ -204,26 +204,26 @@ export function OwnlySyncPanel({
         </div>
 
         {latestLog && (
-          <p className="inline-flex items-center gap-1.5 text-xs text-[#696969]">
+          <p className="inline-flex items-center gap-1.5 text-xs text-[#52525B] min-w-0">
             <CheckCircle2 className="w-3.5 h-3.5 text-[#16A34A] shrink-0" />
-            <span className="truncate max-w-md">{latestLog.summary}</span>
+            <span className="break-words">{latestLog.summary}</span>
           </p>
         )}
       </div>
 
       {!canEdit && isGoogleSignedIn && (
-        <p className="mt-3 text-xs text-[#696969]">
+        <p className="mt-3 text-xs text-[#52525B]">
           Tip: Sign in with your username &amp; password account to edit the Ownly sync link or run a manual check.
         </p>
       )}
 
       {feedback && (
-        <p className="mt-3 text-xs font-semibold text-[#15803D] bg-[#ECFDF5] border border-[#A7F3D0] rounded-lg px-3 py-2">
+        <p className="mt-3 text-xs font-semibold text-[#15803D] bg-[#ECFDF5] border border-[#A7F3D0] rounded-lg px-3 py-2 break-words">
           {feedback}
         </p>
       )}
       {error && (
-        <p className="mt-3 text-xs font-semibold text-[#B91C1C] bg-[#FEF2F2] border border-[#FECACA] rounded-lg px-3 py-2">
+        <p className="mt-3 text-xs font-semibold text-[#B91C1C] bg-[#FEF2F2] border border-[#FECACA] rounded-lg px-3 py-2 break-words">
           {error}
         </p>
       )}
@@ -243,7 +243,7 @@ export function OwnlySyncPanel({
                 value={storeUrlInput}
                 onChange={(e) => setStoreUrlInput(e.target.value)}
                 placeholder="https://ownly.food/app/brand/br480314"
-                className="w-full px-3.5 py-2 text-xs sm:text-sm bg-white border border-[#E5E7EB] rounded-xl focus:outline-none focus:border-[#E23744]"
+                className="w-full min-h-[44px] px-3.5 py-2 text-base sm:text-sm bg-white border border-[#D4D4D8] rounded-xl focus:outline-none focus:border-[#E23744]"
               />
             </div>
             <div>
@@ -255,18 +255,18 @@ export function OwnlySyncPanel({
                 value={sourceUrlInput}
                 onChange={(e) => setSourceUrlInput(e.target.value)}
                 placeholder="https://your-ownly-menu-link..."
-                className="w-full px-3.5 py-2 text-xs sm:text-sm bg-white border border-[#E5E7EB] rounded-xl focus:outline-none focus:border-[#E23744]"
+                className="w-full min-h-[44px] px-3.5 py-2 text-base sm:text-sm bg-white border border-[#D4D4D8] rounded-xl focus:outline-none focus:border-[#E23744]"
               />
             </div>
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <label className="inline-flex items-center gap-2 text-xs font-semibold text-[#1C1C1C] cursor-pointer">
+            <label className="inline-flex items-center gap-2 min-h-[44px] text-xs font-semibold text-[#1C1C1C] cursor-pointer">
               <input
                 type="checkbox"
                 checked={autoEnabled}
                 onChange={(e) => setAutoEnabled(e.target.checked)}
-                className="rounded border-[#D1D5DB] accent-[#E23744]"
+                className="w-4 h-4 rounded border-[#D1D5DB] accent-[#E23744]"
               />
               Auto-check every 7 days for new items or price updates
             </label>
@@ -275,14 +275,14 @@ export function OwnlySyncPanel({
               <button
                 type="button"
                 onClick={() => setConfigOpen(false)}
-                className="px-3.5 py-2 text-xs font-semibold text-[#696969] hover:text-[#1C1C1C] cursor-pointer"
+                className="min-h-[44px] px-4 text-xs font-semibold text-[#52525B] hover:text-[#1C1C1C] cursor-pointer rounded-xl"
               >
                 Cancel
               </button>
               <button
                 type="submit"
                 disabled={busy}
-                className="px-4 py-2 bg-[#E23744] hover:bg-[#CB202D] text-white text-xs font-bold rounded-xl cursor-pointer"
+                className="min-h-[44px] px-5 bg-[#E23744] hover:bg-[#CB202D] text-white text-xs font-bold rounded-xl cursor-pointer"
               >
                 Save Weekly Check
               </button>
