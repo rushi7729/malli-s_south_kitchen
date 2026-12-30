@@ -43,7 +43,7 @@ export function CustomerAuthModal({
   function formatFirebaseAuthError(err: unknown, fallback: string): string {
     const msg = err instanceof Error ? err.message : '';
     if (msg.includes('unauthorized-domain')) {
-      return 'Add your Netlify website domain in Firebase Authentication → Settings → Authorized domains.';
+      return 'Add your website domain (e.g. .pages.dev or .netlify.app) in Firebase Authentication → Settings → Authorized domains.';
     }
     if (msg.includes('operation-not-allowed')) {
       return 'Turn on Email/Password in Firebase Authentication → Sign-in method (or use Continue with Google).';

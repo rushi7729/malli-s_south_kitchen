@@ -56,7 +56,7 @@ export function MenuPage({
   });
 
   return (
-    <div className="bg-white text-[#1C1C1C] min-h-[calc(100vh-64px)] pb-16 animate-page-enter">
+    <div className="bg-white text-[#1C1C1C] min-h-[calc(100dvh-64px)] pb-16 animate-page-enter">
       {/* Cinematic Dark Obsidian Menu Banner */}
       <div className="relative bg-[#09090B] text-white overflow-hidden border-b border-white/10">
         <img

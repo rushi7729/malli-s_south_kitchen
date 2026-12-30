@@ -12,7 +12,7 @@ async function readAuthJson(res: Response, fallbackError: string): Promise<Recor
   const contentType = res.headers.get('content-type') || '';
   if (!contentType.includes('application/json')) {
     throw new Error(
-      'Username sign-in is unavailable on static hosting. Please use "Continue with Google" or open the full live app link.',
+      'Username-only sign-in needs the Node server. Please sign in with your email address or "Continue with Google".',
     );
   }
   const text = await res.text();
