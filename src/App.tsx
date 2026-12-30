@@ -4,6 +4,7 @@ import { doc, onSnapshot } from 'firebase/firestore';
 import { ExternalLink } from 'lucide-react';
 import { CustomerAuthModal } from './components/CustomerAuthModal';
 import { ErrorBoundary } from './components/ErrorBoundary';
+import { OwnlyLinkHandler } from './components/OwnlyOrderModal';
 import { OfflineBanner, PWAInstallButton } from './components/PWAInstall';
 import {
   buildWhatsAppOrderUrl,
@@ -184,6 +185,7 @@ export default function App() {
 
   return (
     <ErrorBoundary>
+      <OwnlyLinkHandler>
       <div className="min-h-dvh flex flex-col bg-[#09090B] text-[#1C1C1C] overflow-x-clip">
         <OfflineBanner />
 
@@ -393,6 +395,7 @@ export default function App() {
           onSuccess={(session) => setCustomerSession(session)}
         />
       </div>
+      </OwnlyLinkHandler>
     </ErrorBoundary>
   );
 }

@@ -41,15 +41,15 @@ export function OwnlySyncPanel({
   onSyncUpdated,
 }: OwnlySyncPanelProps) {
   const [configOpen, setConfigOpen] = useState(false);
-  const [storeUrlInput, setStoreUrlInput] = useState(syncStatus?.ownlyStoreUrl || 'https://ownly.food/app/brand/br480314');
+  const [storeUrlInput, setStoreUrlInput] = useState(syncStatus?.ownlyStoreUrl || 'https://ownly.food/app/brand/BR480314');
   const [sourceUrlInput, setSourceUrlInput] = useState(syncStatus?.sourceUrl || '');
   const [autoEnabled, setAutoEnabled] = useState(syncStatus?.autoEnabled ?? true);
   const [busy, setBusy] = useState(false);
   const [feedback, setFeedback] = useState('');
   const [error, setError] = useState('');
 
-  const rawStoreUrl = syncStatus?.ownlyStoreUrl || 'https://ownly.food/app/brand/br480314';
-  const storeUrl = /^https?:\/\//i.test(rawStoreUrl) ? rawStoreUrl : 'https://ownly.food/app/brand/br480314';
+  const rawStoreUrl = syncStatus?.ownlyStoreUrl || 'https://ownly.food/app/brand/BR480314';
+  const storeUrl = /^https?:\/\//i.test(rawStoreUrl) ? rawStoreUrl : 'https://ownly.food/app/brand/BR480314';
   const latestLog = syncStatus?.history?.[0];
   const canEdit = Boolean(customerSession);
 
@@ -158,7 +158,7 @@ export function OwnlySyncPanel({
                 onOpenSignIn();
                 return;
               }
-              setStoreUrlInput(syncStatus?.ownlyStoreUrl || 'https://ownly.food/app/brand/br480314');
+              setStoreUrlInput(syncStatus?.ownlyStoreUrl || 'https://ownly.food/app/brand/BR480314');
               setSourceUrlInput(syncStatus?.sourceUrl || '');
               setAutoEnabled(syncStatus?.autoEnabled ?? true);
               setConfigOpen((v) => !v);
@@ -242,7 +242,7 @@ export function OwnlySyncPanel({
                 type="url"
                 value={storeUrlInput}
                 onChange={(e) => setStoreUrlInput(e.target.value)}
-                placeholder="https://ownly.food/app/brand/br480314"
+                placeholder="https://ownly.food/app/brand/BR480314"
                 className="w-full min-h-[44px] px-3.5 py-2 text-base sm:text-sm bg-white border border-[#D4D4D8] rounded-xl focus:outline-none focus:border-[#E23744]"
               />
             </div>

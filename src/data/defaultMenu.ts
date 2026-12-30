@@ -5,10 +5,29 @@ export const HERO_BANNER_IMAGE = '/images/hero_south_indian_feast_1797569185748.
 export const COMMERCIAL_HERO_IMAGE = '/images/hero_commercial_feast_1798556571900.jpg';
 export const EDITORIAL_BIRYANI_IMAGE = '/images/editorial_spice_biryani_1798556571447.jpg';
 
-export const OWNLY_OFFICIAL_URL = 'https://ownly.food/app/brand/br480314';
-export const OWNLY_PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.ownly.food';
-export const OWNLY_APP_STORE_URL = 'https://apps.apple.com/app/ownly-food-delivery-app/id6736463991';
+export const OWNLY_BRAND_ID = 'BR480314';
+export const OWNLY_OFFICIAL_URL = `https://ownly.food/app/brand/${OWNLY_BRAND_ID}`;
+export const OWNLY_PLAY_STORE_URL =
+  'https://play.google.com/store/apps/details?id=com.ownly.customer&hl=en_IN';
+export const OWNLY_APP_STORE_URL =
+  'https://apps.apple.com/in/app/ownly-food-delivery/id6747476494';
 export const MALLIS_WHATSAPP_NUMBER = '917729829355';
+
+export function extractOwnlyBrandPath(rawUrl?: string): string {
+  if (!rawUrl) return `brand/${OWNLY_BRAND_ID}`;
+  const match = rawUrl.match(/\/app\/brand\/([a-zA-Z0-9_-]+)/i);
+  return match ? `brand/${match[1].toUpperCase()}` : `brand/${OWNLY_BRAND_ID}`;
+}
+
+export function buildOwnlyAndroidIntentUrl(rawUrl?: string): string {
+  const brandPath = extractOwnlyBrandPath(rawUrl);
+  const fallback = encodeURIComponent(OWNLY_PLAY_STORE_URL);
+  return `intent://${brandPath}#Intent;scheme=ownlyapp;package=com.ownly.customer;S.browser_fallback_url=${fallback};end`;
+}
+
+export function buildOwnlyAppSchemeUrl(rawUrl?: string): string {
+  return `ownlyapp://${extractOwnlyBrandPath(rawUrl)}`;
+}
 
 export function buildWhatsAppOrderUrl(dishName?: string, price?: number, phone = MALLIS_WHATSAPP_NUMBER): string {
   const digits = (phone || MALLIS_WHATSAPP_NUMBER).replace(/[^0-9]/g, '') || MALLIS_WHATSAPP_NUMBER;
